@@ -83,6 +83,7 @@ public class AuthController {
 
     private Authentication authenticate(LoginRequest loginRequest) {
         try {
+            // we can check if this email is already used to sign in with google/github and warn user
             return authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.email(), loginRequest.password()));
         } catch (Exception e) {
             throw new BadCredentialsException("Invalid Username or Password !!");
